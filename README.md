@@ -7,7 +7,7 @@ CLI tool that fetches all your GitHub contributions (pull requests, issues, revi
 ## Usage
 
 ```
-$ GITHUB_TOKEN=$(gh auth token) go run main.go -user rogercoll -since 3m -http :3333
+$ GITHUB_TOKEN=$(gh auth token) go run main.go -user $(gh api user --jq .login) -since 3m -http :3333
 ```
 
 ### Flags
@@ -20,6 +20,15 @@ $ GITHUB_TOKEN=$(gh auth token) go run main.go -user rogercoll -since 3m -http :
 | `-http` | | Serve HTML report at address (e.g. `:3333`) |
 
 When `-http` is omitted, the report is printed to stdout.
+
+## Docker
+
+```
+docker run --rm -p 3333:3333 \
+  -e GITHUB_TOKEN=$(gh auth token) \
+  ghcr.io/rogercoll/github-report \
+  -user $(gh api user --jq .login) -since 3m -http :3333
+```
 
 ## Token
 
